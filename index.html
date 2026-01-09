@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculator UI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <main class="app">
+    <section class="calculator" aria-label="계산기">
+      <!-- Header -->
+      <header class="calc-header">
+        <div class="brand">
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <p class="brand-title">Calculator</p>
+        </div>
+
+        <div class="mode">
+          <span class="mode-label">MODE</span>
+          <div class="mode-pill" role="group" aria-label="모드 선택(디자인용)">
+            <button class="pill is-active" type="button">Basic</button>
+            <button class="pill" type="button">Sci</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Display -->
+      <section class="display" aria-label="표시창">
+        <div class="expression">12 × 3 + 4</div>
+        <div class="result">40</div>
+      </section>
+
+      <!-- Keypad -->
+      <section class="keypad" aria-label="키패드">
+        <!-- Row 1 -->
+        <button class="key key-fn" type="button">AC</button>
+        <button class="key key-fn" type="button">DEL</button>
+        <button class="key key-fn" type="button">%</button>
+        <button class="key key-op" type="button">÷</button>
+
+        <!-- Row 2 -->
+        <button class="key" type="button">7</button>
+        <button class="key" type="button">8</button>
+        <button class="key" type="button">9</button>
+        <button class="key key-op" type="button">×</button>
+
+        <!-- Row 3 -->
+        <button class="key" type="button">4</button>
+        <button class="key" type="button">5</button>
+        <button class="key" type="button">6</button>
+        <button class="key key-op" type="button">−</button>
+
+        <!-- Row 4 -->
+        <button class="key" type="button">1</button>
+        <button class="key" type="button">2</button>
+        <button class="key" type="button">3</button>
+        <button class="key key-op" type="button">+</button>
+
+        <!-- Row 5 -->
+        <button class="key key-wide" type="button">0</button>
+        <button class="key" type="button">.</button>
+        <button class="key key-eq" type="button">=</button>
+      </section>
+
+
+      </div>
+    </aside>
+  </main>
+</body>
+</html>

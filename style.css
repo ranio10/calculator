@@ -1,0 +1,239 @@
+/* ===== Base ===== */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", Arial, sans-serif;
+  color: #111827;
+  background: radial-gradient(1200px 800px at 20% 20%, #eef2ff 0%, #f8fafc 45%, #fff 100%);
+}
+
+:root{
+  --card: rgba(255,255,255,0.75);
+  --border: rgba(15, 23, 42, 0.12);
+  --shadow: 0 20px 60px rgba(15, 23, 42, 0.12);
+  --shadow-soft: 0 12px 30px rgba(15, 23, 42, 0.10);
+  --radius: 22px;
+
+  --key: rgba(255,255,255,0.85);
+  --key-border: rgba(15, 23, 42, 0.10);
+
+  --fn-bg: rgba(59, 130, 246, 0.10);
+  --op-bg: rgba(99, 102, 241, 0.12);
+  --eq-bg: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
+}
+
+.app{
+  min-height: 100%;
+  display: grid;
+  grid-template-columns: 420px 320px;
+  gap: 22px;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 18px;
+}
+
+/* ===== Calculator Card ===== */
+.calculator{
+  width: 420px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+  padding: 18px;
+  display: grid;
+  gap: 14px;
+}
+
+.calc-header{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 6px 2px;
+}
+
+.brand{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dot{
+  width: 10px; height: 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(0,0,0,0.12);
+  background: rgba(255,255,255,0.65);
+}
+.brand-title{
+  margin: 0 0 0 8px;
+  font-weight: 650;
+  letter-spacing: 0.3px;
+  opacity: 0.9;
+}
+
+.mode{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mode-label{
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  opacity: 0.55;
+  font-weight: 700;
+}
+.mode-pill{
+  display: flex;
+  background: rgba(15, 23, 42, 0.06);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 999px;
+  padding: 4px;
+  gap: 4px;
+}
+.pill{
+  border: 0;
+  background: transparent;
+  padding: 8px 10px;
+  border-radius: 999px;
+  font-weight: 650;
+  font-size: 12px;
+  color: rgba(15, 23, 42, 0.72);
+  cursor: pointer;
+}
+.pill.is-active{
+  background: rgba(255,255,255,0.82);
+  box-shadow: 0 8px 18px rgba(15,23,42,0.08);
+  color: rgba(15, 23, 42, 0.92);
+}
+
+/* ===== Display ===== */
+.display{
+  border-radius: 18px;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  background: rgba(255,255,255,0.78);
+  box-shadow: var(--shadow-soft);
+  padding: 16px 14px;
+  min-height: 104px;
+  display: grid;
+  gap: 8px;
+  align-content: center;
+}
+
+.expression{
+  font-size: 14px;
+  opacity: 0.65;
+  letter-spacing: 0.02em;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.result{
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-align: right;
+}
+
+/* ===== Keypad ===== */
+.keypad{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.key{
+  height: 58px;
+  border-radius: 16px;
+  border: 1px solid var(--key-border);
+  background: var(--key);
+  box-shadow: 0 10px 18px rgba(15,23,42,0.08);
+  font-size: 18px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: transform 0.06s ease, filter 0.15s ease;
+}
+
+.key:active{
+  transform: translateY(1px);
+  filter: brightness(0.98);
+}
+
+.key-fn{
+  background: var(--fn-bg);
+  border-color: rgba(59, 130, 246, 0.18);
+}
+
+.key-op{
+  background: var(--op-bg);
+  border-color: rgba(99, 102, 241, 0.18);
+}
+
+.key-eq{
+  background: var(--eq-bg);
+  border: 0;
+  color: white;
+}
+
+.key-wide{
+  grid-column: span 2;
+}
+
+/* ===== Footer ===== */
+.hint{
+  padding: 2px 6px 4px;
+}
+.hint p{
+  margin: 0;
+  font-size: 12px;
+  opacity: 0.55;
+}
+
+/* ===== Side panel ===== */
+.panel{
+  width: 320px;
+  background: rgba(255,255,255,0.62);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  padding: 18px 16px;
+  backdrop-filter: blur(10px);
+}
+
+.panel h2{
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 800;
+}
+.panel ul{
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+  color: rgba(15, 23, 42, 0.85);
+}
+.panel-note{
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 16px;
+  border: 1px dashed rgba(15,23,42,0.18);
+  background: rgba(15,23,42,0.03);
+}
+.panel-note p{
+  margin: 0;
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 860px){
+  .app{
+    grid-template-columns: 1fr;
+  }
+  .calculator, .panel{
+    width: min(420px, 100%);
+    margin: 0 auto;
+  }
+}
